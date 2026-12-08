@@ -20,7 +20,7 @@ app.get('/', (req, res) => {
 
 // To do:
 // Rutas de cada módulo (activar al crearlas)
-// app.use('/auth', require('./routes/authRoutes'))
+app.use('/auth', require('./routes/authRoutes'))
 // app.use('/productos', require('./routes/productoRoutes'))
 // app.use('/pedidos', require('./routes/pedidoRoutes'))
 
