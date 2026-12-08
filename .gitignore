@@ -1,0 +1,9 @@
+# Dependencias: se reinstalan con npm install
+node_modules/
+
+# Variables de entorno: contienen claves, nunca se suben
+.env
+
+# Registros y archivos del sistema
+*.log
+.DS_Store
