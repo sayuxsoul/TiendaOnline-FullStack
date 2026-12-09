@@ -64,9 +64,9 @@
           <strong id="cart-total">RD$ 0.00</strong>
         </div>
 
-        <!-- Botón que permitirá continuar con el proceso de compra -->
+        <!-- Botón para registrar el pedido en el backend -->
         <button type="button" id="btn-checkout" class="btn btn-primary" disabled>
-          Continuar con la compra
+          Finalizar compra
         </button>
 
         <!-- Permite regresar al catálogo de productos -->
@@ -81,8 +81,13 @@
   <!-- Contenedor para mostrar mensajes de confirmación o errores -->
   <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Funciones compartidas de la tienda y lógica del carrito -->
+  <!-- Primero se cargan las funciones compartidas -->
   <script src="../js/config.js"></script>
+
+  <!-- Después se carga la autenticación -->
+  <script src="../js/auth.js"></script>
+
+  <!-- Finalmente se carga la lógica del carrito -->
   <script src="../js/carrito.js"></script>
 
 </body>
