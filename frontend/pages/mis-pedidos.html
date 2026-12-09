@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis pedidos | Tienda Online</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <!-- Barra de navegación compartida de la tienda -->
+    <header id="navbar-container" class="navbar-container"></header>
+
+    <main class="container orders-page">
+
+        <!-- Encabezado y acceso al catálogo -->
+        <div class="orders-page-top">
+            <a href="../index.html" class="orders-back-link">
+                <span aria-hidden="true">←</span> Catálogo
+            </a>
+        </div>
+
+        <section class="catalog-hero">
+            <div>
+                <h1>Mis pedidos</h1>
+                <p>Consulta tus compras y revisa el estado de cada pedido.</p>
+            </div>
+        </section>
+
+        <!-- Historial de compras del cliente -->
+        <section class="orders-section">
+            <div class="orders-header">
+                <h2>Historial de compras</h2>
+                <span id="orders-count">0 pedidos</span>
+            </div>
+
+            <div id="orders-container">
+                <div class="orders-empty">
+                    <h3>Cargando pedidos...</h3>
+                    <p>Estamos consultando tu historial de compras.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toast-container"></div>
+
+    <!-- Se cargan las funciones compartidas antes del historial -->
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/pedidos.js"></script>
+
+</body>
+</html>
