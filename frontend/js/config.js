@@ -1,3 +1,4 @@
+
 const TIENDA_API_URL = typeof API_URL !== 'undefined' ? API_URL : 'http://localhost:3000';
 
 /**
@@ -13,6 +14,7 @@ function crearImagenPlaceholderSvg() {
     '<text x="200" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#64748b">Sin imagen disponible</text>',
     '</svg>'
   ].join('');
+
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
 
@@ -23,7 +25,9 @@ function obtenerImagenUrl(imagen) {
   if (!imagen || typeof imagen !== 'string' || !imagen.trim()) {
     return crearImagenPlaceholderSvg();
   }
+
   const limpia = imagen.trim();
+
   if (
     limpia.startsWith('http://') ||
     limpia.startsWith('https://') ||
@@ -31,11 +35,12 @@ function obtenerImagenUrl(imagen) {
   ) {
     return limpia;
   }
+
   return `${TIENDA_API_URL}/${limpia.replace(/^\/+/, '')}`;
 }
 
 /**
- * Formatea un valor numérico como moneda con dos decimales (ej. $850.00).
+ * Formatea un valor numérico como moneda.
  */
 function formatearPrecio(precio) {
   const numero = Number(precio);
@@ -50,6 +55,7 @@ function escaparHtml(texto) {
   if (texto === null || texto === undefined) {
     return '';
   }
+
   return String(texto)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -63,7 +69,10 @@ function escaparHtml(texto) {
  */
 function obtenerToken() {
   try {
-    const token = typeof getToken === 'function' ? getToken() : localStorage.getItem('token');
+    const token = typeof getToken === 'function'
+      ? getToken()
+      : localStorage.getItem('token');
+
     return token && token.trim() ? token : null;
   } catch (_err) {
     return null;
@@ -71,7 +80,7 @@ function obtenerToken() {
 }
 
 /**
- * Lee y parsea de forma segura el objeto usuario desde localStorage.
+ * Lee y parsea de forma segura el usuario almacenado.
  */
 function obtenerUsuario() {
   try {
@@ -79,8 +88,11 @@ function obtenerUsuario() {
       const parsed = getUsuario();
       return parsed && typeof parsed === 'object' ? parsed : null;
     }
+
     const raw = localStorage.getItem('usuario');
+
     if (!raw) return null;
+
     const parsed = JSON.parse(raw);
     return parsed && typeof parsed === 'object' ? parsed : null;
   } catch (_err) {
@@ -89,7 +101,7 @@ function obtenerUsuario() {
 }
 
 /**
- * Determina el prefijo de ruta relativo según si la página está en /pages/ o en raíz.
+ * Determina el prefijo de ruta según la ubicación de la página.
  */
 function obtenerPrefijoRuta() {
   const pathname = (window.location && window.location.pathname) || '';
@@ -97,18 +109,19 @@ function obtenerPrefijoRuta() {
 }
 
 /**
- * Cierra la sesión actual limpiando token y usuario (compatible con auth.js).
+ * Cierra la sesión actual limpiando token y usuario.
  */
 function manejarCerrarSesion() {
   if (typeof cerrarSesion === 'function') {
     cerrarSesion();
     return;
   }
+
   try {
     localStorage.removeItem('token');
     localStorage.removeItem('usuario');
   } catch (_err) {
-    // Ignorar errores de almacenamiento
+    // Ignorar errores de almacenamiento.
   }
 
   const base = obtenerPrefijoRuta();
@@ -120,18 +133,23 @@ function manejarCerrarSesion() {
   }
 
   const contenedor = document.getElementById('navbar-container');
-  const paginaActiva = contenedor ? contenedor.getAttribute('data-pagina-activa') || 'catalogo' : 'catalogo';
+  const paginaActiva = contenedor
+    ? contenedor.getAttribute('data-pagina-activa') || 'catalogo'
+    : 'catalogo';
+
   renderizarNavbar(paginaActiva);
   mostrarToast('Sesión cerrada correctamente.', 'info');
 }
 
 /**
- * Obtiene el arreglo del carrito desde localStorage de forma segura.
+ * Obtiene el arreglo del carrito desde localStorage.
  */
 function obtenerCarrito() {
   try {
     const raw = localStorage.getItem('carrito');
+
     if (!raw) return [];
+
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
   } catch (_err) {
@@ -140,14 +158,18 @@ function obtenerCarrito() {
 }
 
 /**
- * Guarda el carrito en localStorage y actualiza el badge del navbar.
+ * Guarda el carrito y actualiza el contador del menú.
  */
 function guardarCarrito(carrito) {
   try {
-    localStorage.setItem('carrito', JSON.stringify(Array.isArray(carrito) ? carrito : []));
+    localStorage.setItem(
+      'carrito',
+      JSON.stringify(Array.isArray(carrito) ? carrito : [])
+    );
   } catch (_err) {
     mostrarToast('No se pudo guardar el carrito en el navegador.', 'error');
   }
+
   actualizarBadgeCarrito();
 }
 
@@ -156,6 +178,7 @@ function guardarCarrito(carrito) {
  */
 function contarItemsCarrito() {
   const carrito = obtenerCarrito();
+
   return carrito.reduce((total, item) => {
     const qty = Number(item && item.cantidad);
     return total + (Number.isFinite(qty) && qty > 0 ? qty : 0);
@@ -163,18 +186,21 @@ function contarItemsCarrito() {
 }
 
 /**
- * Actualiza el contador visual del carrito en la barra de navegación.
+ * Actualiza el contador visual del carrito.
  */
 function actualizarBadgeCarrito() {
   const badge = document.getElementById('carrito-badge');
+
   if (!badge) return;
+
   const total = contarItemsCarrito();
+
   badge.textContent = String(total);
   badge.classList.toggle('is-empty', total === 0);
 }
 
 /**
- * Agrega un producto al carrito validando disponibilidad de stock.
+ * Agrega un producto al carrito validando su disponibilidad.
  */
 function agregarAlCarrito(producto, cantidad = 1) {
   if (!producto || !(producto._id || producto.id)) {
@@ -183,7 +209,9 @@ function agregarAlCarrito(producto, cantidad = 1) {
   }
 
   const stockDisponible = Number(producto.stock);
-  const stock = Number.isFinite(stockDisponible) ? Math.max(0, Math.floor(stockDisponible)) : 0;
+  const stock = Number.isFinite(stockDisponible)
+    ? Math.max(0, Math.floor(stockDisponible))
+    : 0;
 
   if (stock <= 0) {
     mostrarToast(`"${producto.nombre || 'Este producto'}" está agotado.`, 'warning');
@@ -193,15 +221,22 @@ function agregarAlCarrito(producto, cantidad = 1) {
   const cantidadSolicitada = Math.max(1, Math.floor(Number(cantidad) || 1));
   const productoId = String(producto._id || producto.id);
   const carrito = obtenerCarrito();
-  const indice = carrito.findIndex((item) => String(item.producto) === productoId);
-  const cantidadActual = indice >= 0 ? Math.max(0, Math.floor(Number(carrito[indice].cantidad) || 0)) : 0;
+
+  const indice = carrito.findIndex(
+    (item) => String(item.producto) === productoId
+  );
+
+  const cantidadActual = indice >= 0
+    ? Math.max(0, Math.floor(Number(carrito[indice].cantidad) || 0))
+    : 0;
 
   if (cantidadActual + cantidadSolicitada > stock) {
     const restantes = Math.max(0, stock - cantidadActual);
-    const mensaje =
-      restantes > 0
-        ? `Solo puedes agregar ${restantes} unidad(es) más de "${producto.nombre}" (stock: ${stock}).`
-        : `Ya tienes el máximo disponible (${stock}) de "${producto.nombre}" en tu carrito.`;
+
+    const mensaje = restantes > 0
+      ? `Solo puedes agregar ${restantes} unidad(es) más de "${producto.nombre}" (stock: ${stock}).`
+      : `Ya tienes el máximo disponible (${stock}) de "${producto.nombre}" en tu carrito.`;
+
     mostrarToast(mensaje, 'warning');
     return false;
   }
@@ -224,20 +259,23 @@ function agregarAlCarrito(producto, cantidad = 1) {
   }
 
   guardarCarrito(carrito);
+
   mostrarToast(
     cantidadSolicitada > 1
       ? `Se agregaron ${cantidadSolicitada} unidades de "${producto.nombre}" al carrito.`
       : `"${producto.nombre}" se agregó al carrito.`,
     'success'
   );
+
   return true;
 }
 
 /**
- * Muestra una notificación tipo toast en #toast-container y la elimina tras 3.5s.
+ * Muestra una notificación tipo toast.
  */
 function mostrarToast(mensaje, tipo = 'info') {
   let contenedor = document.getElementById('toast-container');
+
   if (!contenedor) {
     contenedor = document.createElement('div');
     contenedor.id = 'toast-container';
@@ -248,11 +286,14 @@ function mostrarToast(mensaje, tipo = 'info') {
 
   const tipoNormalizado = tipo === 'danger' ? 'error' : tipo;
   const clasesValidas = ['info', 'success', 'warning', 'error'];
-  const claseTipo = clasesValidas.includes(tipoNormalizado) ? tipoNormalizado : 'info';
+  const claseTipo = clasesValidas.includes(tipoNormalizado)
+    ? tipoNormalizado
+    : 'info';
 
   const toast = document.createElement('div');
   toast.className = `toast toast-${claseTipo}`;
   toast.setAttribute('role', 'status');
+
   toast.innerHTML = `
     <span>${escaparHtml(mensaje)}</span>
     <button type="button" class="toast-close" aria-label="Cerrar notificación">&times;</button>
@@ -260,7 +301,9 @@ function mostrarToast(mensaje, tipo = 'info') {
 
   const cerrarToast = () => {
     if (!toast.parentNode) return;
+
     toast.classList.add('is-hiding');
+
     window.setTimeout(() => {
       if (toast.parentNode) {
         toast.parentNode.removeChild(toast);
@@ -269,6 +312,7 @@ function mostrarToast(mensaje, tipo = 'info') {
   };
 
   const btnCerrar = toast.querySelector('.toast-close');
+
   if (btnCerrar) {
     btnCerrar.addEventListener('click', cerrarToast);
   }
@@ -278,10 +322,12 @@ function mostrarToast(mensaje, tipo = 'info') {
 }
 
 /**
- * Renderiza la barra de navegación principal dentro de #navbar-container.
+ * Renderiza la barra de navegación principal.
  */
 function renderizarNavbar(paginaActiva = 'catalogo') {
+  // Busca el contenedor de navegación.
   const contenedor = document.getElementById('navbar-container');
+
   if (!contenedor) return;
 
   contenedor.setAttribute('data-pagina-activa', paginaActiva);
@@ -289,25 +335,38 @@ function renderizarNavbar(paginaActiva = 'catalogo') {
   const base = obtenerPrefijoRuta();
   const usuario = obtenerUsuario();
   const token = obtenerToken();
+
   const estaLogueado = Boolean(token && usuario);
   const esAdmin = Boolean(estaLogueado && usuario.rol === 'admin');
+  const esCliente = Boolean(estaLogueado && usuario.rol === 'cliente');
+
   const totalItems = contarItemsCarrito();
 
+  // Direcciones de las páginas.
   const hrefCatalogo = `${base}index.html`;
   const hrefCarrito = `${base}pages/carrito.html`;
+  const hrefMisPedidos = `${base}pages/mis-pedidos.html`;
   const hrefAdmin = `${base}pages/admin-productos.html`;
   const hrefLogin = `${base}pages/login.html`;
   const hrefRegistro = `${base}pages/register.html`;
 
+  // Enlace de administración de productos.
   const enlaceAdminHtml = esAdmin
     ? `<a href="${hrefAdmin}" class="nav-link ${paginaActiva === 'admin-productos' ? 'active' : ''}">Admin Productos</a>`
     : '';
 
+  // Enlace del historial, visible únicamente para clientes autenticados.
+  const enlaceMisPedidosHtml = esCliente
+    ? `<a href="${hrefMisPedidos}" class="nav-link ${paginaActiva === 'pedidos' ? 'active' : ''}">Mis pedidos</a>`
+    : '';
+
   let seccionUsuarioHtml = '';
+
   if (estaLogueado) {
     const nombreUsuario = escaparHtml(usuario.nombre || usuario.email || 'Usuario');
-    const rolTexto = usuario.rol === 'admin' ? 'Admin' : 'Cliente';
-    const rolClase = usuario.rol === 'admin' ? 'role-badge--admin' : 'role-badge--cliente';
+    const rolTexto = esAdmin ? 'Admin' : 'Cliente';
+    const rolClase = esAdmin ? 'role-badge--admin' : 'role-badge--cliente';
+
     seccionUsuarioHtml = `
       <div class="user-pill" title="Sesión activa">
         <span class="user-name">${nombreUsuario}</span>
@@ -322,9 +381,11 @@ function renderizarNavbar(paginaActiva = 'catalogo') {
     `;
   }
 
+  // Construye el menú completo.
   contenedor.innerHTML = `
     <nav class="navbar" aria-label="Navegación principal">
       <div class="container navbar-inner">
+
         <a href="${hrefCatalogo}" class="brand">
           <span class="brand-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -338,6 +399,7 @@ function renderizarNavbar(paginaActiva = 'catalogo') {
 
         <div class="nav-links">
           <a href="${hrefCatalogo}" class="nav-link ${paginaActiva === 'catalogo' ? 'active' : ''}">Catálogo</a>
+          ${enlaceMisPedidosHtml}
           ${enlaceAdminHtml}
         </div>
 
@@ -351,13 +413,17 @@ function renderizarNavbar(paginaActiva = 'catalogo') {
             <span>Carrito</span>
             <span id="carrito-badge" class="cart-badge ${totalItems === 0 ? 'is-empty' : ''}">${totalItems}</span>
           </a>
+
           ${seccionUsuarioHtml}
         </div>
+
       </div>
     </nav>
   `;
 
+  // Configura el botón para cerrar sesión.
   const btnLogout = document.getElementById('btn-cerrar-sesion');
+
   if (btnLogout) {
     btnLogout.addEventListener('click', manejarCerrarSesion);
   }

@@ -1661,3 +1661,58 @@ textarea.form-control {
     width: 100%;
   }
 }
+
+
+/* Ajustes visuales de la página de historial de pedidos */
+.orders-page {
+    padding-top: 1.25rem;
+}
+
+.orders-page-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.orders-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    color: var(--primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.orders-back-link:hover {
+    background: var(--bg);
+    border-color: var(--primary);
+}
+
+.orders-page .catalog-hero {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.orders-page .orders-section {
+    margin-top: 0;
+}
+
+.orders-page .orders-header {
+    margin-bottom: 1.25rem;
+}
+
+@media (max-width: 640px) {
+    .orders-page {
+        padding-top: 1rem;
+    }
+
+    .orders-page .catalog-hero {
+        margin-bottom: 1.5rem;
+    }
+}

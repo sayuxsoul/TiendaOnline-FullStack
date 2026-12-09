@@ -1,3 +1,4 @@
+
 // Espera a que el documento HTML esté completamente cargado.
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -68,6 +69,17 @@ document.addEventListener('DOMContentLoaded', () => {
     return clases[estado] || 'status-pending';
   }
 
+  // Convierte el estado del pedido en un texto fácil de entender.
+  function formatearEstado(estado) {
+    const estados = {
+      pendiente: 'Pendiente',
+      enviado: 'Enviado',
+      entregado: 'Entregado'
+    };
+
+    return estados[estado] || 'Pendiente';
+  }
+
   // Construye la lista de productos que contiene cada pedido.
   function crearListaProductos(items) {
     if (!Array.isArray(items) || items.length === 0) {
@@ -98,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <span class="order-status ${obtenerClaseEstado(estado)}">
-            ${escaparTexto(estado)}
+            ${formatearEstado(estado)}
           </span>
         </div>
 
@@ -148,8 +160,67 @@ document.addEventListener('DOMContentLoaded', () => {
       .join('');
   }
 
-  // Todavía no se consultan pedidos porque falta el endpoint del backend.
-  // Cuando esté disponible, conectaremos aquí la petición a la API.
-  mostrarPedidosVacios();
+  // Consulta los pedidos del cliente que inició sesión.
+  async function cargarPedidos() {
+
+    // Comprueba que exista una sesión de usuario.
+    const usuario = typeof getUsuario === 'function' ? getUsuario() : null;
+    const token = typeof getToken === 'function' ? getToken() : null;
+
+    // Protege la página para que solamente entren clientes.
+    if (!token || !usuario || usuario.rol !== 'cliente') {
+      if (typeof protegerPagina === 'function') {
+        protegerPagina('cliente');
+      } else {
+        window.location.href = 'login.html';
+      }
+
+      return;
+    }
+
+    // Muestra un mensaje mientras se consultan los pedidos.
+    contenedorPedidos.innerHTML = `
+      <div class="orders-empty">
+        <h3>Cargando pedidos...</h3>
+        <p>Estamos consultando tu historial de compras.</p>
+      </div>
+    `;
+
+    try {
+      // Solicita al backend los pedidos del cliente autenticado.
+      const respuesta = await authFetch('/pedidos/mis-pedidos');
+
+      const resultado = await respuesta.json();
+
+      // Comprueba si el servidor respondió correctamente.
+      if (!respuesta.ok) {
+        throw new Error(
+          resultado.mensaje || 'No se pudieron cargar los pedidos.'
+        );
+      }
+
+      // Renderiza los pedidos recibidos desde MongoDB.
+      renderizarPedidos(resultado.pedidos);
+
+    } catch (error) {
+      console.error('Error al cargar los pedidos:', error);
+
+      contadorPedidos.textContent = 'No disponible';
+
+      // Informa al cliente si ocurrió un problema con la consulta.
+      contenedorPedidos.innerHTML = `
+        <div class="orders-empty">
+          <h3>No pudimos cargar tus pedidos</h3>
+          <p>${escaparTexto(error.message)}</p>
+          <button class="btn-primary" onclick="location.reload()">
+            Intentar nuevamente
+          </button>
+        </div>
+      `;
+    }
+  }
+
+  // Inicia la consulta del historial.
+  cargarPedidos();
 
 });
