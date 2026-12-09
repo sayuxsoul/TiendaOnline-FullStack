@@ -1,0 +1,71 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>Mis pedidos | Tienda Online</title>
+
+  <!-- Estilos generales de la tienda -->
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- Barra de navegación que se genera desde JavaScript -->
+  <header class="navbar-container">
+    <nav id="navbar"></nav>
+  </header>
+
+  <!-- Contenido principal de la página -->
+  <main class="container">
+
+    <!-- Encabezado del historial de pedidos -->
+    <section class="catalog-hero">
+      <div>
+        <h1>Mis pedidos</h1>
+        <p>Consulta tus compras y revisa el estado de cada pedido.</p>
+      </div>
+    </section>
+
+    <!-- Sección donde se mostrarán las compras del cliente -->
+    <section class="orders-section">
+
+      <div class="orders-header">
+        <h2>Historial de compras</h2>
+
+        <!-- Contador de pedidos registrados -->
+        <span id="orders-count">0 pedidos</span>
+      </div>
+
+      <!-- JavaScript insertará aquí los pedidos o el mensaje vacío -->
+      <div id="orders-container">
+
+        <!-- Mensaje que se muestra cuando el cliente no tiene compras -->
+        <div class="orders-empty">
+          <h3>Aún no tienes pedidos</h3>
+          <p>Cuando realices una compra, aparecerá aquí.</p>
+
+          <!-- Enlace para regresar al catálogo de productos -->
+          <a href="../index.html" class="btn-primary">
+            Explorar productos
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Contenedor para mostrar notificaciones al usuario -->
+  <div id="toast-container"></div>
+
+  <!-- Configuración general y funciones compartidas de la tienda -->
+  <script src="../js/config.js"></script>
+
+  <!-- Lógica encargada de mostrar y gestionar el historial de pedidos -->
+  <script src="../js/pedidos.js"></script>
+
+</body>
+</html>
+```
