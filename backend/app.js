@@ -23,13 +23,11 @@ app.get('/', (req, res) => {
 })
 
 // Rutas de los módulos de la tienda
-// La autenticación se integrará cuando incorporemos la rama de Jhonson
-// app.use('/auth', require('./routes/authRoutes'))
-
+app.use('/auth', require('./routes/authRoutes'))
 app.use('/productos', require('./routes/productoRoutes'))
 app.use('/pedidos', require('./routes/pedidoRoutes'))
 
-// Inicia el servidor únicamente cuando la conexión con MongoDB sea exitosa
+// Inicia el servidor únicamente cuando MongoDB esté conectado
 const iniciar = async () => {
   try {
     await conectarDB()
