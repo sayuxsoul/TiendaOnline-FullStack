@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 3000
 // Middlewares globales
 app.use(cors())
 app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
 
 // Provee las fotos de los productos desde /uploads
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
@@ -21,7 +22,7 @@ app.get('/', (req, res) => {
 // To do:
 // Rutas de cada módulo (activar al crearlas)
 // app.use('/auth', require('./routes/authRoutes'))
-// app.use('/productos', require('./routes/productoRoutes'))
+app.use('/productos', require('./routes/productoRoutes'))
 // app.use('/pedidos', require('./routes/pedidoRoutes'))
 
 // El servidor solo arranca si la base de datos responde
