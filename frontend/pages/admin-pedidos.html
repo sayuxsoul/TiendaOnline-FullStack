@@ -1,23 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Título de la página de administración -->
   <title>Administrar pedidos | Tienda Online</title>
 
-  <!-- Estilos generales de la tienda -->
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
 
-  <!-- Barra de navegación de la tienda -->
-  <header class="navbar-container">
-    <nav id="navbar"></nav>
-  </header>
+  <!-- Barra de navegación principal -->
+  <header id="navbar-container" class="navbar-container"></header>
 
-  <!-- Contenido principal del administrador -->
+  <!-- Contenido principal de administración -->
   <main class="container">
 
     <!-- Encabezado de la sección -->
@@ -31,15 +28,13 @@
     <!-- Panel principal de pedidos -->
     <section class="orders-section">
 
-      <!-- Encabezado y contador de pedidos -->
       <div class="orders-header">
         <h2>Pedidos de clientes</h2>
         <span id="admin-orders-count">0 pedidos</span>
       </div>
 
-      <!-- Filtros para consultar pedidos según su estado -->
+      <!-- Filtro por estado -->
       <div class="orders-filters">
-
         <label for="filter-status">Filtrar por estado:</label>
 
         <select id="filter-status">
@@ -48,30 +43,29 @@
           <option value="enviado">Enviados</option>
           <option value="entregado">Entregados</option>
         </select>
-
       </div>
 
-      <!-- Contenedor donde JavaScript mostrará los pedidos -->
+      <!-- Aquí se mostrarán los pedidos del backend -->
       <div id="admin-orders-container">
-
-        <!-- Mensaje inicial mientras se conecta el backend -->
         <div class="orders-empty">
-          <h3>No hay pedidos para mostrar</h3>
-          <p>Cuando los clientes realicen compras, aparecerán aquí.</p>
+          <h3>Cargando pedidos...</h3>
+          <p>Estamos consultando las compras registradas.</p>
         </div>
-
       </div>
 
     </section>
   </main>
 
-  <!-- Contenedor para notificaciones -->
+  <!-- Contenedor de notificaciones -->
   <div id="toast-container"></div>
 
   <!-- Funciones compartidas de la tienda -->
   <script src="../js/config.js"></script>
 
-  <!-- Lógica de administración de pedidos -->
+  <!-- Funciones de autenticación -->
+  <script src="../js/auth.js"></script>
+
+  <!-- Administración de pedidos -->
   <script src="../js/admin-pedidos.js"></script>
 
 </body>

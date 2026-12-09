@@ -325,7 +325,6 @@ function mostrarToast(mensaje, tipo = 'info') {
  * Renderiza la barra de navegación principal.
  */
 function renderizarNavbar(paginaActiva = 'catalogo') {
-  // Busca el contenedor de navegación.
   const contenedor = document.getElementById('navbar-container');
 
   if (!contenedor) return;
@@ -347,12 +346,18 @@ function renderizarNavbar(paginaActiva = 'catalogo') {
   const hrefCarrito = `${base}pages/carrito.html`;
   const hrefMisPedidos = `${base}pages/mis-pedidos.html`;
   const hrefAdmin = `${base}pages/admin-productos.html`;
+  const hrefAdminPedidos = `${base}pages/admin-pedidos.html`;
   const hrefLogin = `${base}pages/login.html`;
   const hrefRegistro = `${base}pages/register.html`;
 
   // Enlace de administración de productos.
   const enlaceAdminHtml = esAdmin
     ? `<a href="${hrefAdmin}" class="nav-link ${paginaActiva === 'admin-productos' ? 'active' : ''}">Admin Productos</a>`
+    : '';
+
+  // Enlace para administrar todos los pedidos.
+  const enlaceAdminPedidosHtml = esAdmin
+    ? `<a href="${hrefAdminPedidos}" class="nav-link ${paginaActiva === 'admin-pedidos' ? 'active' : ''}">Admin Pedidos</a>`
     : '';
 
   // Enlace del historial, visible únicamente para clientes autenticados.
@@ -401,6 +406,7 @@ function renderizarNavbar(paginaActiva = 'catalogo') {
           <a href="${hrefCatalogo}" class="nav-link ${paginaActiva === 'catalogo' ? 'active' : ''}">Catálogo</a>
           ${enlaceMisPedidosHtml}
           ${enlaceAdminHtml}
+          ${enlaceAdminPedidosHtml}
         </div>
 
         <div class="navbar-actions">

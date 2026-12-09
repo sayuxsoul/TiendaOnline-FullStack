@@ -1,5 +1,6 @@
-﻿/* ==========================================================================
-   Amicol - Hoja de estilos principal (Hand-written CSS)
+﻿
+/* ==========================================================================
+   Maicol - Hoja de estilos principal (Hand-written CSS)
    ========================================================================== */
 
 :root {
@@ -1169,6 +1170,7 @@ textarea.form-control {
   0% {
     background-position: 200% 0;
   }
+
   100% {
     background-position: -200% 0;
   }
@@ -1248,6 +1250,7 @@ textarea.form-control {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1595,6 +1598,68 @@ textarea.form-control {
 }
 
 /* ==========================================================================
+   Selector de estado de pedidos - Administración
+   ========================================================================== */
+
+.order-status-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.order-status-control label {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Personaliza el selector de estado. */
+.order-status-select {
+  min-width: 190px;
+  padding: 0.7rem 2.5rem 0.7rem 1rem;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.order-status-select:hover:not(:disabled) {
+  border-color: var(--primary);
+  background-color: #f8fafc;
+}
+
+.order-status-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.13);
+}
+
+.order-status-select:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  background-color: #f1f5f9;
+}
+
+.order-status-select option {
+  padding: 0.6rem;
+  background-color: #ffffff;
+  color: #334155;
+}
+
+/* ==========================================================================
    Responsive adjustments
    ========================================================================== */
 
@@ -1660,59 +1725,70 @@ textarea.form-control {
   .orders-filters select {
     width: 100%;
   }
+
+  .order-status-control {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .order-status-select {
+    width: 100%;
+  }
 }
 
+/* ==========================================================================
+   Order History Page
+   ========================================================================== */
 
-/* Ajustes visuales de la página de historial de pedidos */
 .orders-page {
-    padding-top: 1.25rem;
+  padding-top: 1.25rem;
 }
 
 .orders-page-top {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
 }
 
 .orders-back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.55rem 0.9rem;
-    color: var(--primary);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s, border-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  color: var(--primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .orders-back-link:hover {
-    background: var(--bg);
-    border-color: var(--primary);
+  background: var(--bg);
+  border-color: var(--primary);
 }
 
 .orders-page .catalog-hero {
-    width: 100%;
-    margin-bottom: 2rem;
+  width: 100%;
+  margin-bottom: 2rem;
 }
 
 .orders-page .orders-section {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .orders-page .orders-header {
-    margin-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 @media (max-width: 640px) {
-    .orders-page {
-        padding-top: 1rem;
-    }
+  .orders-page {
+    padding-top: 1rem;
+  }
 
-    .orders-page .catalog-hero {
-        margin-bottom: 1.5rem;
-    }
+  .orders-page .catalog-hero {
+    margin-bottom: 1.5rem;
+  }
 }
