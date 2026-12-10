@@ -1,162 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Crear cuenta</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        .caja {
-            background: #fff;
-            padding: 2rem;
-            border-radius: 8px;
-            width: 320px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.1);
-        }
-
-        h2 {
-            margin-top: 0;
-            text-align: center;
-        }
-
-        input, button {
-            width: 100%;
-            padding: .6rem;
-            margin-bottom: .8rem;
-            box-sizing: border-box;
-        }
-
-        button {
-            background: #1a73e8;
-            color: #fff;
-            border: 0;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        button:disabled {
-            background: #888;
-            cursor: not-allowed;
-        }
-
-        #mensaje {
-            color: #c00;
-            font-size: .9rem;
-            min-height: 1.2rem;
-            margin-bottom: .8rem;
-        }
-
-        p {
-            text-align: center;
-            font-size: .9rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta — Tienda Online</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .auth-caja { max-width: 380px; margin: 0 auto; }
+    .auth-caja .form-control, .auth-caja .btn { width: 100%; box-sizing: border-box; margin-bottom: .8rem; }
+    #mensaje { color: #c00; min-height: 1.2rem; }
+  </style>
 </head>
-
 <body>
 
-    <div class="caja">
-        <h2>Crear cuenta</h2>
+  <header id="navbar-container"></header>
 
-        <form id="formRegistro">
-
-            <input
-                type="text"
-                id="nombre"
-                placeholder="Nombre completo"
-                required
-            >
-
-            <input
-                type="email"
-                id="email"
-                placeholder="Correo electrónico"
-                required
-            >
-
-            <input
-                type="password"
-                id="password"
-                placeholder="Contraseña"
-                minlength="6"
-                required
-            >
-
-            <input
-                type="password"
-                id="confirmarPassword"
-                placeholder="Confirmar contraseña"
-                minlength="6"
-                required
-            >
-
-            <div id="mensaje"></div>
-
-            <button type="submit" id="btnRegistro">
-                Registrarme
-            </button>
-
-        </form>
-
-        <p>
-            ¿Ya tienes una cuenta?
-            <a href="login.html">Inicia sesión</a>
-        </p>
+  <main class="container main-content">
+    <div class="auth-caja">
+      <h1>Crear cuenta</h1>
+      <form id="formRegistro">
+        <input type="text" id="nombre" class="form-control" placeholder="Nombre completo" required>
+        <input type="email" id="email" class="form-control" placeholder="Email" required>
+        <input type="password" id="password" class="form-control" placeholder="Contraseña (mín. 6 caracteres)" minlength="6" required>
+        <div id="mensaje"></div>
+        <button type="submit" class="btn btn-primary">Registrarme</button>
+      </form>
+      <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
     </div>
+  </main>
 
-    <!-- Funciones de autenticación -->
-    <script src="../js/auth.js"></script>
-
-    <script>
-        // Gestiona el registro de nuevos clientes.
-        document.getElementById('formRegistro').addEventListener('submit', async (evento) => {
-            evento.preventDefault();
-
-            const mensaje = document.getElementById('mensaje');
-            const boton = document.getElementById('btnRegistro');
-
-            const nombre = document.getElementById('nombre').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
-            const confirmarPassword = document.getElementById('confirmarPassword').value;
-
-            mensaje.textContent = '';
-
-            // Comprueba que las contraseñas coincidan.
-            if (password !== confirmarPassword) {
-                mensaje.textContent = 'Las contraseñas no coinciden.';
-                return;
-            }
-
-            boton.disabled = true;
-            boton.textContent = 'Creando cuenta...';
-
-            try {
-                // Registra al usuario y guarda automáticamente su sesión.
-                await registrarUsuario(nombre, email, password);
-
-                // Después del registro, regresa a la tienda.
-                window.location.href = '../index.html';
-
-            } catch (error) {
-                mensaje.textContent = error.message || 'No se pudo crear la cuenta.';
-            } finally {
-                boton.disabled = false;
-                boton.textContent = 'Registrarme';
-            }
-        });
-    </script>
-
+  <script src="../js/auth.js"></script>
+  <script src="../js/config.js"></script>
+  <script>
+    document.getElementById('formRegistro').addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const mensaje = document.getElementById('mensaje')
+      mensaje.textContent = ''
+      try {
+        await registrarUsuario(
+          document.getElementById('nombre').value,
+          document.getElementById('email').value,
+          document.getElementById('password').value
+        )
+        window.location.href = '../index.html'
+      } catch (error) {
+        mensaje.textContent = error.message
+      }
+    })
+  </script>
 </body>
 </html>
