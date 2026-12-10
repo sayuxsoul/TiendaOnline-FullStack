@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Convierte los precios al formato de pesos dominicanos.
   function mostrarPrecio(precio) {
-    return formatearPrecio(precio).replace('$', 'RD$ ');
+    return formatearPrecio(precio);
   }
 
   // Actualiza el resumen de la compra.

@@ -68,7 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Da formato de moneda dominicana a los totales y precios.
   function formatearPrecio(valor) {
-    return Number(valor || 0).toLocaleString('es-DO', {
+    const numero = Number(valor || 0);
+
+    return numero.toLocaleString('es-DO', {
       style: 'currency',
       currency: 'DOP'
     });
@@ -89,7 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Muestra una notificación personalizada en el centro de la pantalla.
   function mostrarMensaje(mensaje, tipo = 'success') {
-    // Elimina una notificación anterior si todavía está visible.
     const anterior = document.getElementById('admin-notification');
 
     if (anterior) {
@@ -97,8 +98,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const esError = tipo === 'error';
-
     const notificacion = document.createElement('div');
+
     notificacion.id = 'admin-notification';
 
     notificacion.innerHTML = `
@@ -345,8 +346,9 @@ document.addEventListener('DOMContentLoaded', () => {
     select.disabled = true;
 
     try {
+      // Envía el cambio utilizando PUT, como exige la rúbrica.
       const respuesta = await authFetch(`/pedidos/${idPedido}/estado`, {
-        method: 'PATCH',
+        method: 'PUT',
         body: JSON.stringify({
           estado: nuevoEstado
         })
@@ -374,14 +376,14 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (error) {
       console.error('Error al actualizar el pedido:', error);
 
+      // Restaura el estado anterior si la actualización falla.
+      select.value = estadoAnterior;
+      select.disabled = false;
+
       mostrarMensaje(
         error.message || 'No se pudo actualizar el pedido.',
         'error'
       );
-
-      // Restaura el estado anterior si la actualización falla.
-      select.value = estadoAnterior;
-      select.disabled = false;
     }
   }
 

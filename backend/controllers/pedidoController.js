@@ -5,10 +5,11 @@ const Producto = require('../models/Producto')
 
 // Crea un pedido utilizando los precios y el stock reales de MongoDB
 const crearPedido = async (req, res) => {
-  const session = await mongoose.startSession()
+  const productosDescontados = []
+  let pedidoGuardado = false
 
   try {
-    const { items } = req.body
+    const { items } = req.body || {}
 
     // Comprueba que el pedido tenga al menos un producto
     if (!Array.isArray(items) || items.length === 0) {
@@ -40,65 +41,87 @@ const crearPedido = async (req, res) => {
       productosAgrupados.set(id, cantidadActual + cantidad)
     }
 
-    let pedidoCreado
+    const productosPedido = []
+    let total = 0
 
-    // La transacción evita guardar pedidos incompletos o descontar stock parcialmente
-    await session.withTransaction(async () => {
-      const productosPedido = []
-      let total = 0
-
-      for (const [id, cantidad] of productosAgrupados) {
-        // Descuenta el stock únicamente si hay suficientes unidades disponibles
-        const producto = await Producto.findOneAndUpdate(
-          {
-            _id: id,
-            stock: { $gte: cantidad }
-          },
-          {
-            $inc: { stock: -cantidad }
-          },
-          {
-            new: true,
-            session
-          }
-        )
-
-        if (!producto) {
-          const error = new Error(
-            `El producto ${id} no existe o no tiene suficiente stock.`
-          )
-          error.statusCode = 400
-          throw error
+    // Descuenta el inventario de cada producto de forma atómica
+    for (const [id, cantidad] of productosAgrupados) {
+      const producto = await Producto.findOneAndUpdate(
+        {
+          _id: id,
+          stock: { $gte: cantidad }
+        },
+        {
+          $inc: { stock: -cantidad }
+        },
+        {
+          new: true
         }
+      )
 
-        // El nombre y el precio se toman de la base de datos, nunca del navegador
-        productosPedido.push({
-          producto: producto._id,
-          nombre: producto.nombre,
-          precio: producto.precio,
-          cantidad
-        })
-
-        total += producto.precio * cantidad
+      // Si no existe el producto o no tiene suficiente stock, cancela
+      if (!producto) {
+        const error = new Error(
+          `El producto ${id} no existe o no tiene suficiente stock.`
+        )
+        error.statusCode = 400
+        throw error
       }
 
-      // Guarda el pedido asociado al usuario autenticado
-      const nuevoPedido = new Pedido({
-        usuario: req.usuario.id,
-        items: productosPedido,
-        total
+      // Guarda el descuento para poder devolverlo si algo falla
+      productosDescontados.push({
+        producto: producto._id,
+        cantidad
       })
 
-      await nuevoPedido.save({ session })
-      pedidoCreado = nuevoPedido
+      // Los datos del pedido se toman directamente de MongoDB
+      productosPedido.push({
+        producto: producto._id,
+        nombre: producto.nombre,
+        precio: producto.precio,
+        cantidad
+      })
+
+      total += producto.precio * cantidad
+    }
+
+    // Guarda el pedido asociado al usuario autenticado
+    const nuevoPedido = new Pedido({
+      usuario: req.usuario.id,
+      items: productosPedido,
+      total
     })
+
+    await nuevoPedido.save()
+    pedidoGuardado = true
 
     return res.status(201).json({
       mensaje: 'Pedido creado correctamente.',
-      pedido: pedidoCreado
+      pedido: nuevoPedido
     })
   } catch (error) {
     console.error('Error al crear el pedido:', error.message)
+
+    // Si el pedido no se guardó, devuelve el inventario descontado
+    if (!pedidoGuardado && productosDescontados.length > 0) {
+      try {
+        for (const item of productosDescontados) {
+          await Producto.updateOne(
+            { _id: item.producto },
+            { $inc: { stock: item.cantidad } }
+          )
+        }
+      } catch (errorDevolucion) {
+        console.error(
+          'Error al devolver el stock:',
+          errorDevolucion.message
+        )
+
+        return res.status(500).json({
+          mensaje: 'No se pudo completar el pedido ni restaurar el inventario. Contacte al administrador.'
+        })
+      }
+    }
 
     if (error.statusCode) {
       return res.status(error.statusCode).json({
@@ -115,8 +138,6 @@ const crearPedido = async (req, res) => {
     return res.status(500).json({
       mensaje: 'Error al procesar el pedido.'
     })
-  } finally {
-    await session.endSession()
   }
 }
 
@@ -164,7 +185,7 @@ const listarPedidos = async (req, res) => {
 const actualizarEstadoPedido = async (req, res) => {
   try {
     const { id } = req.params
-    const { estado } = req.body
+    const { estado } = req.body || {}
 
     // Comprueba que el identificador sea válido
     if (!mongoose.Types.ObjectId.isValid(id)) {

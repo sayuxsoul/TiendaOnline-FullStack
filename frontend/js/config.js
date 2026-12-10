@@ -1,5 +1,7 @@
 
-const TIENDA_API_URL = typeof API_URL !== 'undefined' ? API_URL : 'http://localhost:3000';
+const TIENDA_API_URL = typeof API_URL !== 'undefined'
+  ? API_URL
+  : 'http://localhost:3000';
 
 /**
  * Devuelve un SVG inline en formato Data URI como imagen de respaldo.
@@ -40,12 +42,16 @@ function obtenerImagenUrl(imagen) {
 }
 
 /**
- * Formatea un valor numérico como moneda.
+ * Formatea un valor numérico como moneda dominicana.
  */
 function formatearPrecio(precio) {
   const numero = Number(precio);
   const valor = Number.isFinite(numero) ? numero : 0;
-  return `$${valor.toFixed(2)}`;
+
+  return new Intl.NumberFormat('es-DO', {
+    style: 'currency',
+    currency: 'DOP'
+  }).format(valor);
 }
 
 /**
@@ -433,4 +439,24 @@ function renderizarNavbar(paginaActiva = 'catalogo') {
   if (btnLogout) {
     btnLogout.addEventListener('click', manejarCerrarSesion);
   }
+}
+
+/**
+ * Inicializa la barra de navegación cuando el documento está listo.
+ */
+function inicializarNavbar() {
+  const contenedor = document.getElementById('navbar-container');
+
+  if (!contenedor) return;
+
+  const paginaActiva = contenedor.getAttribute('data-pagina-activa') || 'catalogo';
+
+  renderizarNavbar(paginaActiva);
+}
+
+// Ejecuta la inicialización incluso si config.js se carga después del DOM.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', inicializarNavbar);
+} else {
+  inicializarNavbar();
 }
