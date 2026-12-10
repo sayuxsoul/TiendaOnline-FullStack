@@ -1,18 +1,18 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <link rel="icon" href="data:,">
   <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- TÃ­tulo de la pÃ¡gina y hoja de estilos principal -->
-  <title>Mi carrito â€” Tienda Online</title>
+  <!-- Título de la página y hoja de estilos principal -->
+  <title>Mi carrito — Tienda Online</title>
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
 
-  <!-- Contenedor donde se carga la barra de navegaciÃ³n -->
+  <!-- Contenedor donde se carga la barra de navegación -->
   <header id="navbar-container"></header>
 
   <main class="container main-content">
@@ -23,10 +23,10 @@
       <p>Revisa tus productos antes de realizar tu pedido.</p>
     </section>
 
-    <!-- DistribuciÃ³n del contenido: productos y resumen de compra -->
+    <!-- Distribución del contenido: productos y resumen de compra -->
     <section class="cart-layout">
 
-      <!-- SecciÃ³n donde se muestran los productos agregados -->
+      <!-- Sección donde se muestran los productos agregados -->
       <div class="cart-products-section">
 
         <div class="results-bar">
@@ -36,7 +36,7 @@
           <span id="cart-items-count">0 productos</span>
         </div>
 
-        <!-- JavaScript genera aquÃ­ las tarjetas de los productos -->
+        <!-- JavaScript genera aquí las tarjetas de los productos -->
         <div id="cart-products">
           <p>Cargando carrito...</p>
         </div>
@@ -53,9 +53,9 @@
           <strong id="cart-subtotal">RD$ 0.00</strong>
         </div>
 
-        <!-- El costo de envÃ­o se confirmarÃ¡ durante el proceso de compra -->
+        <!-- El costo de envío se confirmará durante el proceso de compra -->
         <div class="cart-summary-row">
-          <span>EnvÃ­o</span>
+          <span>Envío</span>
           <strong id="cart-shipping">Por confirmar</strong>
         </div>
 
@@ -65,12 +65,12 @@
           <strong id="cart-total">RD$ 0.00</strong>
         </div>
 
-        <!-- BotÃ³n para registrar el pedido en el backend -->
+        <!-- Botón para registrar el pedido en el backend -->
         <button type="button" id="btn-checkout" class="btn btn-primary" disabled>
           Finalizar compra
         </button>
 
-        <!-- Permite regresar al catÃ¡logo de productos -->
+        <!-- Permite regresar al catálogo de productos -->
         <a href="../index.html" class="btn btn-secondary">
           Seguir comprando
         </a>
@@ -79,20 +79,17 @@
     </section>
   </main>
 
-  <!-- Contenedor para mostrar mensajes de confirmaciÃ³n o errores -->
+  <!-- Contenedor para mostrar mensajes de confirmación o errores -->
   <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Primero se cargan las funciones compartidas -->
   <script src="../js/config.js"></script>
 
-  <!-- DespuÃ©s se carga la autenticaciÃ³n -->
+  <!-- Después se carga la autenticación -->
   <script src="../js/auth.js"></script>
 
-  <!-- Finalmente se carga la lÃ³gica del carrito -->
+  <!-- Finalmente se carga la lógica del carrito -->
   <script src="../js/carrito.js"></script>
 
 </body>
 </html>
-
-
-
