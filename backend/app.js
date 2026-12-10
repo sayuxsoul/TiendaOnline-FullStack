@@ -17,8 +17,10 @@ app.use(express.urlencoded({ extended: true }))
 // Permite acceder a las imágenes almacenadas en la carpeta uploads
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 
-// Ruta principal para comprobar que la API está funcionando
-app.get('/', (req, res) => {
+// Sirve el frontend
+app.use(express.static(path.join(__dirname, '../frontend')))
+
+app.get('/api', (req, res) => {
   res.json({ mensaje: 'API de la tienda funcionando' })
 })
 

@@ -91,7 +91,7 @@
 
               <div class="form-grid" style="margin-bottom: 1rem;">
                 <div class="form-group">
-                  <label for="campo-precio" class="form-label">Precio (MXN / USD)</label>
+                  <label for="campo-precio" class="form-label">Precio (RD$)</label>
                   <input type="number" id="campo-precio" name="precio" class="form-control" min="0" step="0.01" placeholder="0.00" required>
                 </div>
 
