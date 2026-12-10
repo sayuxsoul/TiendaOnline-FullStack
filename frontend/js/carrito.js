@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Carga la barra de navegación de la tienda.
   renderizarNavbar('carrito');
 
-  // Convierte los precios al formato de pesos dominicanos.
+  // Muestra los precios usando el formato global en pesos dominicanos.
   function mostrarPrecio(precio) {
     return formatearPrecio(precio);
   }
