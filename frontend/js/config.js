@@ -40,12 +40,15 @@ function obtenerImagenUrl(imagen) {
 }
 
 /**
- * Formatea un valor numérico como moneda.
+ * Formatea un valor numérico como moneda en pesos dominicanos (ej. RD$ 850.00).
  */
 function formatearPrecio(precio) {
   const numero = Number(precio);
   const valor = Number.isFinite(numero) ? numero : 0;
-  return `$${valor.toFixed(2)}`;
+  return `RD$ ${valor.toLocaleString('es-DO', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  })}`;
 }
 
 /**
